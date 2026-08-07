@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="a">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PixelQuest Arena</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="stage-wrapper">
+      <header class="topbar">
+        <div class="logo"><span style="display:inline-block;width:22px;height:22px;background:var(--accent-2);border:3px solid var(--line);margin-right:8px;"></span>PIXEL<b>QUEST</b></div>
+        <nav>
+          <a href="#booking">BOOK</a>
+          <a href="#games">GAMES</a>
+          <a href="#features">PERKS</a>
+        </nav>
+        <div class="theme-switch">
+          <button class="theme-btn active" id="theme-toggle" aria-label="Night theme" data-theme-value="a">
+            <span class="super-mario-logo" aria-hidden="true"></span>
+          </button>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <h1 id="hero-title">MOONLIT OVERWORLD, PIXEL BY PIXEL</h1>
+          <p id="hero-text">The same overworld after dark — lanterns on, stars out, and the pipe still waiting. Book a night run and chase coins under the moon.</p>
+          <div class="cta-row">
+            <a href="#booking" class="cta-button">▶ START QUEST</a>
+            <a href="#games" class="cta-button ghost">SEE GAMES</a>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="hero-hud">
+            <span id="world-label">WORLD N-1</span>
+            <span id="coin-label">COINS × 000</span>
+            <span id="time-label">NIGHT</span>
+          </div>
+          <div class="moon"></div>
+          <div class="star" style="top: 28px; left: 40px; animation-delay: 0s;"></div>
+          <div class="star" style="top: 48px; left: 110px; width: 3px; height: 3px; animation-delay: 0.2s;"></div>
+          <div class="star" style="top: 36px; left: 190px; animation-delay: 0.4s;"></div>
+          <div class="star" style="top: 70px; left: 250px; width: 3px; height: 3px; animation-delay: 0.1s;"></div>
+          <div class="star" style="top: 42px; left: 310px; animation-delay: 0.55s;"></div>
+          <div class="star" style="top: 90px; left: 60px; width: 3px; height: 3px; animation-delay: 0.35s;"></div>
+          <div class="star" style="top: 55px; right: 140px; animation-delay: 0.7s;"></div>
+          <div class="star" style="top: 100px; right: 200px; width: 3px; height: 3px; animation-delay: 0.15s;"></div>
+          <div class="star" style="top: 22px; right: 30px; animation-delay: 0.45s;"></div>
+          <div class="pixel-cloud drift-a" style="top: 62px; left: 30px;"></div>
+          <div class="pixel-cloud drift-b" style="top: 118px; right: 120px; transform: scale(.75);"></div>
+          <div style="position:absolute; left:54px; top:168px; display:flex; gap:6px; z-index:3;">
+            <div class="brick"></div>
+            <div class="qblock">?</div>
+            <div class="brick"></div>
+            <div class="qblock" style="animation-delay:.3s;">?</div>
+          </div>
+          <div class="coin" style="left:82px; top:130px; z-index:3;"></div>
+          <div class="coin" style="left:146px; top:130px; animation-delay:.3s; z-index:3;"></div>
+          <div class="hero-shadow"></div>
+          <div class="lantern" style="right: 48px; bottom: 118px;"></div>
+          <div class="pipe small-pipe"></div>
+          <div class="pipe tall-pipe"></div>
+          <div class="pipe short-pipe"></div>
+          <div class="scene-ground"></div>
+        </div>
+      </section>
+
+      <section id="booking" class="booking-section">
+        <div class="section-heading"><span>🎮</span><h2>BOOK YOUR ARENA</h2></div>
+        <div class="booking-grid">
+          <div class="booking-form">
+            <label>
+              PLAYER TAG
+              <input id="player-name" type="text" placeholder="ENTER NAME..." />
+            </label>
+            <label>
+              GAME MODE
+              <select id="game-mode">
+                <option value="adventure">⚔️ ADVENTURE</option>
+                <option value="battle">🏟️ BATTLE ROYALE</option>
+                <option value="coop">🤝 CO-OP QUEST</option>
+                <option value="speed">⚡ SPEED RUN</option>
+              </select>
+            </label>
+            <label>
+              DIFFICULTY
+              <select id="difficulty">
+                <option value="easy">EASY</option>
+                <option value="normal" selected>NORMAL</option>
+                <option value="hard">HARD</option>
+                <option value="legend">LEGENDARY</option>
+              </select>
+            </label>
+            <label>
+              PARTY SIZE
+              <input id="party-size" type="range" min="1" max="8" value="2" />
+              <span class="range-value" id="party-value">███████░ 2P</span>
+            </label>
+            <button class="book-btn" id="book-btn">▶ CONFIRM BOOKING</button>
+          </div>
+          <div class="summary-card">
+            <div class="summary-head">&gt;&gt; SESSION SUMMARY</div>
+            <div class="summary-body">
+              <p>Check your loadout before you drop in.</p>
+              <ul class="summary-list">
+                <li><span>PLAYER</span><span id="summary-player">GUEST</span></li>
+                <li><span>MODE</span><span id="summary-mode">ADVENTURE</span></li>
+                <li><span>DIFF</span><span id="summary-diff">NORMAL</span></li>
+                <li><span>PARTY</span><span id="summary-party">2P</span></li>
+                <li><span>TIME</span><span>60 MIN</span></li>
+                <li><span>LIVES</span><span id="summary-lives">♥♥♥</span></li>
+              </ul>
+              <div class="total-row"><span>TOTAL</span><span id="total-cost">0 ¢</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="games" class="cards-section">
+        <div class="section-heading"><span>🕹️</span><h2>FEATURED CARTRIDGES</h2></div>
+        <div class="cards-row">
+          <div class="card">
+            <div class="card-icon">🗡️</div>
+            <h3>QUEST KNIGHTS</h3>
+            <p>Dungeon crawler with permadeath runs and 200+ pixel relics.</p>
+            <div class="meter"><i data-on="true"></i><i data-on="true"></i><i data-on="true"></i><i data-on="true"></i><i data-on="false"></i></div>
+          </div>
+          <div class="card">
+            <div class="card-icon">🚀</div>
+            <h3>SPACE BLASTER</h3>
+            <p>Bullet-hell co-op across nine hand-drawn star sectors.</p>
+            <div class="meter"><i data-on="true"></i><i data-on="true"></i><i data-on="true"></i><i data-on="true"></i><i data-on="true"></i></div>
+          </div>
+          <div class="card">
+            <div class="card-icon">🏰</div>
+            <h3>CASTLE SIEGE</h3>
+            <p>Tower defense meets kingdom building on a 16×16 grid.</p>
+            <div class="meter"><i data-on="true"></i><i data-on="true"></i><i data-on="true"></i><i data-on="false"></i><i data-on="false"></i></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="features">
+        <div class="section-heading"><span>✨</span><h2>ARENA PERKS</h2></div>
+        <div class="feature-grid">
+          <div class="card"><strong>CRT STATIONS</strong><p>Real scanlines on restored tube monitors, calibrated weekly.</p></div>
+          <div class="card"><strong>LOCAL CO-OP</strong><p>Four-pad couch play with genuine arcade sticks.</p></div>
+          <div class="card"><strong>LADDERS</strong><p>Season leaderboards with weekly pixel-trophy drops.</p></div>
+          <div class="card"><strong>DAILY LOOT</strong><p>Log in to roll power-ups, skins and bonus credits.</p></div>
+          <div class="card"><strong>AVATAR MAKER</strong><p>Build a 16×16 sprite hero, pixel by pixel.</p></div>
+          <div class="card"><strong>CROSS-PLAY</strong><p>Bring your save anywhere — cabinet, desktop or handheld.</p></div>
+        </div>
+      </section>
+
+      <footer class="footer">© 2026 PIXELQUEST ARENA — PRESS START <span class="blink">▮</span></footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
